@@ -20,7 +20,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.85rem;
       -webkit-tap-highlight-color: transparent;
     }
     button, input { font: inherit; color: inherit; }
@@ -36,65 +36,84 @@
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .app-card.focus-mode {
+      max-width: 32rem;
+      min-height: 88vh;
+      justify-content: center;
     }
     .header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #818cf8; display: block; }
     .title { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
     .mute-btn {
-      padding: 0.45rem 0.75rem;
-      border-radius: 0.5rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.75rem;
       background-color: #1e293b;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #cbd5e1;
-      transition: background-color 0.15s;
+      color: #e2e8f0;
     }
     .mute-btn:hover { background-color: #334155; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.375rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
       background-color: #020617;
-      padding: 0.25rem;
+      padding: 0.3rem;
       border-radius: 0.75rem;
       border: 1px solid #1e293b;
     }
     .tab-btn {
-      padding: 0.55rem 0.5rem;
+      padding: 0.55rem 0.25rem;
       border-radius: 0.5rem;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.15s;
     }
     .tab-btn.active { background-color: #4f46e5; color: #ffffff; }
     .panel { display: flex; flex-direction: column; gap: 0.9rem; }
-    .sub-header { display: flex; align-items: center; justify-content: space-between; }
+    .sub-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .sub-left { display: flex; align-items: center; gap: 0.5rem; }
     .sub-label { font-size: 0.75rem; font-weight: 600; color: #94a3b8; }
-    .score-pill {
-      padding: 0.25rem 0.75rem;
+    .exit-btn {
+      padding: 0.4rem 0.75rem;
       border-radius: 0.5rem;
-      font-size: 0.85rem;
+      background-color: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .exit-btn:hover { background-color: #334155; }
+    .score-pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
       font-weight: 700;
     }
     .pill-indigo { background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.35); color: #a5b4fc; }
     .pill-emerald { background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
     .pill-amber { background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.35); color: #fcd34d; }
+    .pill-sky { background: rgba(14,165,233,0.2); border: 1px solid rgba(14,165,233,0.35); color: #7dd3fc; }
     .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
-    .stats-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; text-align: center; }
     .stat-box {
       background-color: rgba(30,41,59,0.7);
       border: 1px solid rgba(51,65,85,0.6);
       border-radius: 0.75rem;
       padding: 0.6rem 0.4rem;
     }
-    .stat-label { font-size: 0.66rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat-val { font-size: 1.05rem; font-weight: 800; margin-top: 0.15rem; color: #ffffff; }
+    .stat-label { font-size: 0.65rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-val { font-size: 1.1rem; font-weight: 800; margin-top: 0.15rem; color: #ffffff; }
     .text-emerald { color: #34d399; }
     .text-amber { color: #fbbf24; }
     .text-rose { color: #fb7185; }
     .text-indigo { color: #a5b4fc; }
+    .text-sky { color: #38bdf8; }
     .setup-box {
       background-color: rgba(30,41,59,0.6);
       border: 1px solid rgba(51,65,85,0.6);
@@ -109,7 +128,7 @@
     .small-desc { font-size: 0.7rem; color: #94a3b8; }
     .num-input {
       width: 4.8rem;
-      padding: 0.25rem 0.5rem;
+      padding: 0.3rem 0.5rem;
       border-radius: 0.5rem;
       background-color: #020617;
       border: 1px solid #334155;
@@ -120,7 +139,7 @@
     }
     .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     .choice-btn {
-      padding: 0.45rem 0.4rem;
+      padding: 0.55rem 0.4rem;
       border-radius: 0.5rem;
       background-color: #0f172a;
       border: 1px solid #334155;
@@ -129,37 +148,38 @@
       color: #cbd5e1;
       transition: all 0.15s;
     }
-    .choice-btn.active { background-color: #4f46e5; border-color: #6366f1; color: #ffffff; }
+    .choice-btn.active-indigo { background-color: #4f46e5; border-color: #6366f1; color: #ffffff; }
+    .choice-btn.active-emerald { background-color: #059669; border-color: #10b981; color: #ffffff; }
+    .choice-btn.active-amber { background-color: #f59e0b; border-color: #fbbf24; color: #020617; }
+    .choice-btn.active-sky { background-color: #0284c7; border-color: #0ea5e9; color: #ffffff; }
     .primary-btn {
       width: 100%;
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1rem;
       border-radius: 0.75rem;
-      font-size: 0.875rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
-      transition: transform 0.1s, filter 0.15s;
+      transition: transform 0.1s;
     }
     .primary-btn:active { transform: scale(0.98); }
     .btn-indigo { background-color: #4f46e5; }
-    .btn-indigo:hover { background-color: #6366f1; }
     .btn-emerald { background-color: #059669; }
-    .btn-emerald:hover { background-color: #10b981; }
     .btn-amber { background-color: #f59e0b; color: #020617; }
-    .btn-amber:hover { background-color: #fbbf24; }
+    .btn-sky { background-color: #0284c7; }
     .instruction {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      background-color: rgba(30,41,59,0.45);
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      background-color: rgba(30,41,59,0.5);
       border-radius: 0.75rem;
-      padding: 0.6rem 0.8rem;
+      padding: 0.65rem 0.85rem;
       text-align: center;
     }
     .stage-card {
       background-color: #020617;
       border: 1px solid #1e293b;
       border-radius: 1rem;
-      padding: 1.5rem 1rem;
-      min-height: 9.5rem;
+      padding: 1.75rem 1rem;
+      min-height: 10rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -167,12 +187,13 @@
       position: relative;
       overflow: hidden;
     }
-    .word-bar-wrap { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #1e293b; }
+    .word-bar-wrap { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #1e293b; }
     .word-bar { height: 100%; background: #f43f5e; width: 100%; }
-    .big-word { font-size: 2.75rem; font-weight: 800; letter-spacing: 0.04em; user-select: none; color: #64748b; }
-    .math-prompt { font-size: 2.1rem; font-weight: 800; color: #94a3b8; user-select: none; }
-    .feedback { margin-top: 0.7rem; font-size: 0.875rem; font-weight: 700; min-height: 1.25rem; color: #94a3b8; }
+    .big-word { font-size: 3rem; font-weight: 800; letter-spacing: 0.04em; user-select: none; color: #64748b; }
+    .math-prompt { font-size: 2.4rem; font-weight: 800; color: #94a3b8; user-select: none; }
+    .feedback { margin-top: 0.75rem; font-size: 0.95rem; font-weight: 700; min-height: 1.4rem; color: #94a3b8; }
     .summary-box { width: 100%; display: flex; flex-direction: column; gap: 0.7rem; text-align: center; }
+    .summary-card { background-color: #020617; border: 1px solid #1e293b; border-radius: 1rem; padding: 1rem; }
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -184,13 +205,13 @@
       padding: 0.75rem;
       font-size: 0.75rem;
     }
-    .color-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+    .color-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     .color-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
     .color-btn {
-      padding: 1rem 0.5rem;
+      padding: 1.2rem 0.5rem;
       border-radius: 0.75rem;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       transition: transform 0.1s, opacity 0.15s;
     }
     .color-btn:active:not(:disabled) { transform: scale(0.95); }
@@ -206,14 +227,14 @@
     .mem-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.7rem;
+      gap: 0.75rem;
       background-color: #020617;
       border: 1px solid #1e293b;
       border-radius: 1rem;
       padding: 1rem;
     }
     .mem-tile {
-      height: 4.8rem;
+      height: 5.5rem;
       border-radius: 0.75rem;
       background-color: #1e293b;
       border: 1px solid #334155;
@@ -222,16 +243,38 @@
     .mem-tile.lit { background-color: #34d399; border-color: #a7f3d0; transform: scale(1.03); }
     .mem-tile.err { background-color: #f43f5e; border-color: #fda4af; }
     .math-opt-btn {
-      padding: 1rem;
+      padding: 1.2rem;
       border-radius: 0.75rem;
       background-color: #1e293b;
-      font-size: 1.15rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: #ffffff;
       transition: background-color 0.15s, transform 0.1s;
     }
-    .math-opt-btn:hover:not(:disabled) { background-color: #334155; }
     .math-opt-btn:active:not(:disabled) { transform: scale(0.96); }
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      background-color: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 1rem;
+      padding: 0.85rem;
+    }
+    .pair-card {
+      height: 4.8rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      transition: all 0.15s;
+    }
+    .pair-card.back { background-color: #1e293b; border: 1px solid #334155; color: #94a3b8; font-size: 1.5rem; }
+    .pair-card.back:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pair-card.flipped { background-color: rgba(14,165,233,0.2); border: 2px solid #38bdf8; }
+    .pair-card.matched { background-color: rgba(6,78,59,0.55); border: 1px solid rgba(16,185,129,0.55); opacity: 0.75; }
     .pop-in { animation: popIn 0.2s ease-out; }
     @keyframes popIn {
       0% { transform: scale(0.92); opacity: 0.6; }
@@ -240,65 +283,56 @@
   </style>
 </head>
 <body>
-  <main class="app-card">
-    <header class="header">
+  <main id="appContainer" class="app-card">
+    <header id="globalHeader" class="header">
       <div>
-        <span class="badge">App Instalable · PWA</span>
+        <span class="badge">App Instalable · 4 Juegos</span>
         <h1 class="title">Gimnasio Mental</h1>
       </div>
-      <button id="muteBtn" type="button" aria-label="Activar o silenciar sonido" class="mute-btn">
-        🔊 Sonido
-      </button>
+      <button id="muteBtn" type="button" aria-label="Activar o silenciar sonido" class="mute-btn">🔊 Sonido</button>
     </header>
 
-    <nav class="tabs" aria-label="Seleccionar minijuego">
+    <nav id="mainTabs" class="tabs" aria-label="Seleccionar minijuego">
       <button type="button" data-tab="stroop" class="tab-btn active">🎨 Stroop</button>
       <button type="button" data-tab="memory" class="tab-btn">🧩 Memoria</button>
       <button type="button" data-tab="math" class="tab-btn">⚡ Cálculo</button>
+      <button type="button" data-tab="pairs" class="tab-btn">🃏 Pares</button>
     </nav>
 
     <!-- MINIJUEGO 1: STROOP -->
     <section id="panel-stroop" class="panel">
       <div class="sub-header">
-        <span class="sub-label">Atención e inhibición</span>
+        <div class="sub-left">
+          <button id="stroopExitBtn" type="button" class="exit-btn hidden">✕ Salir</button>
+          <span id="stroopSubtitle" class="sub-label">Atención e inhibición</span>
+        </div>
         <div class="score-pill pill-indigo">Aciertos: <span id="scoreValue">0</span></div>
       </div>
 
       <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="stat-label">Tiempo</div>
-          <div id="timerValue" class="stat-val">30s</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Acción rápida</div>
-          <div id="bestActionValue" class="stat-val text-emerald">—</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Mejor prom.</div>
-          <div id="bestAvgValue" class="stat-val text-amber">—</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Tiempo</div><div id="timerValue" class="stat-val">30s</div></div>
+        <div class="stat-box"><div class="stat-label">Acción rápida</div><div id="bestActionValue" class="stat-val text-emerald">—</div></div>
+        <div class="stat-box"><div class="stat-label">Mejor prom.</div><div id="bestAvgValue" class="stat-val text-amber">—</div></div>
       </div>
 
       <div id="setupPanel" class="setup-box">
         <div>
           <span class="small-title">Nivel de dificultad</span>
-          <div class="btn-row-3" style="margin-top: 0.35rem;">
-            <button type="button" data-level="easy" class="level-btn choice-btn active">Fácil</button>
+          <div class="btn-row-3" style="margin-top:0.35rem;">
+            <button type="button" data-level="easy" class="level-btn choice-btn active-indigo">Fácil</button>
             <button type="button" data-level="medium" class="level-btn choice-btn">Medio</button>
             <button type="button" data-level="hard" class="level-btn choice-btn">Difícil</button>
           </div>
-          <p id="levelDesc" class="small-desc" style="margin-top: 0.35rem;">
-            4 colores · Ritmo tranquilo sin límite por palabra.
-          </p>
+          <p id="levelDesc" class="small-desc" style="margin-top:0.35rem;">4 colores · Ritmo tranquilo sin límite por palabra.</p>
         </div>
 
-        <div class="row-between" style="padding-top: 0.4rem; border-top: 1px solid rgba(51,65,85,0.5);">
+        <div class="row-between" style="padding-top:0.4rem; border-top:1px solid rgba(51,65,85,0.5);">
           <span class="small-title">Duración (segundos)</span>
           <input id="customTimeInput" type="number" min="5" max="300" value="30" aria-label="Duración personalizada en segundos" class="num-input" />
         </div>
         <div class="btn-row-3">
           <button type="button" data-time="15" class="preset-time-btn choice-btn">15 seg</button>
-          <button type="button" data-time="30" class="preset-time-btn choice-btn active">30 seg</button>
+          <button type="button" data-time="30" class="preset-time-btn choice-btn active-indigo">30 seg</button>
           <button type="button" data-time="60" class="preset-time-btn choice-btn">60 seg</button>
         </div>
         <button id="startBtn" type="button" class="primary-btn btn-indigo">Comenzar partida</button>
@@ -307,9 +341,7 @@
       <p class="instruction">Toca el botón del <strong>color de la TINTA</strong>, no lo que dice la palabra.</p>
 
       <div aria-live="polite" class="stage-card">
-        <div id="wordTimerBarWrap" class="word-bar-wrap hidden">
-          <div id="wordTimerBar" class="word-bar"></div>
-        </div>
+        <div id="wordTimerBarWrap" class="word-bar-wrap hidden"><div id="wordTimerBar" class="word-bar"></div></div>
         <div id="playView" style="display:flex; flex-direction:column; align-items:center; width:100%;">
           <div id="wordDisplay" class="big-word">LISTO</div>
           <p id="feedbackText" class="feedback"></p>
@@ -317,32 +349,18 @@
         <div id="summaryView" class="summary-box hidden">
           <div class="badge">¡Tiempo terminado! (<span id="summaryLevelTag">Fácil</span>)</div>
           <div class="summary-grid">
-            <div>
-              <span class="small-desc">Aciertos / Precisión</span>
-              <div id="summaryAccuracy" style="font-weight:700; margin-top:2px;">0 (0%)</div>
-            </div>
-            <div>
-              <span class="small-desc">Mejor puntaje</span>
-              <div id="summaryBestScore" class="text-indigo" style="font-weight:700; margin-top:2px;">0</div>
-            </div>
-            <div>
-              <span class="small-desc">Más rápida (partida)</span>
-              <div id="summaryFastest" class="text-emerald" style="font-weight:700; margin-top:2px;">—</div>
-            </div>
-            <div>
-              <span class="small-desc">Promedio (partida)</span>
-              <div id="summaryAvg" class="text-amber" style="font-weight:700; margin-top:2px;">—</div>
-            </div>
+            <div><span class="small-desc">Aciertos / Precisión</span><div id="summaryAccuracy" style="font-weight:700; margin-top:2px;">0 (0%)</div></div>
+            <div><span class="small-desc">Mejor puntaje</span><div id="summaryBestScore" class="text-indigo" style="font-weight:700; margin-top:2px;">0</div></div>
+            <div><span class="small-desc">Más rápida (partida)</span><div id="summaryFastest" class="text-emerald" style="font-weight:700; margin-top:2px;">—</div></div>
+            <div><span class="small-desc">Promedio (partida)</span><div id="summaryAvg" class="text-amber" style="font-weight:700; margin-top:2px;">—</div></div>
           </div>
-          <div id="newRecordBadge" class="hidden text-emerald" style="font-size:0.75rem; font-weight:700;">
-            ★ ¡Nuevo récord personal guardado!
-          </div>
+          <div id="newRecordBadge" class="hidden text-emerald" style="font-size:0.75rem; font-weight:700;">★ ¡Nuevo récord personal guardado!</div>
         </div>
       </div>
 
       <div id="colorGrid" class="color-grid-2" aria-label="Opciones de color"></div>
 
-      <div class="footer-row">
+      <div id="stroopFooter" class="footer-row">
         <button id="restartBtn" type="button" class="link-btn hidden" style="font-weight:600;">↺ Reiniciar partida</button>
         <button id="resetRecordsBtn" type="button" class="link-btn" style="margin-left:auto;">Borrar récords</button>
       </div>
@@ -351,69 +369,185 @@
     <!-- MINIJUEGO 2: MEMORIA -->
     <section id="panel-memory" class="panel hidden">
       <div class="sub-header">
-        <span class="sub-label">Memoria visoespacial</span>
+        <div class="sub-left">
+          <button id="memExitBtn" type="button" class="exit-btn hidden">✕ Salir</button>
+          <span id="memSubtitle" class="sub-label">Memoria visoespacial</span>
+        </div>
         <div class="score-pill pill-emerald">Nivel: <span id="memLevelValue">1</span></div>
       </div>
-      <div class="stats-grid-2">
-        <div class="stat-box">
-          <div class="stat-label">Secuencia actual</div>
-          <div id="memLengthValue" class="stat-val">3 casillas</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Mejor nivel</div>
-          <div id="memBestValue" class="stat-val text-emerald">—</div>
-        </div>
+
+      <div class="stats-grid-3">
+        <div class="stat-box"><div class="stat-label">Tiempo</div><div id="memTimerValue" class="stat-val">60s</div></div>
+        <div class="stat-box"><div class="stat-label">Mejor nivel</div><div id="memBestValue" class="stat-val text-emerald">—</div></div>
+        <div class="stat-box"><div class="stat-label">Toque rápido</div><div id="memFastestValue" class="stat-val text-amber">—</div></div>
       </div>
+
+      <div id="memSetupPanel" class="setup-box">
+        <div class="row-between">
+          <span class="small-title">Duración (segundos)</span>
+          <input id="memCustomTimeInput" type="number" min="10" max="300" value="60" aria-label="Duración de Memoria en segundos" class="num-input" />
+        </div>
+        <div class="btn-row-3">
+          <button type="button" data-mem-time="30" class="mem-preset-btn choice-btn">30 seg</button>
+          <button type="button" data-mem-time="60" class="mem-preset-btn choice-btn active-emerald">60 seg</button>
+          <button type="button" data-mem-time="90" class="mem-preset-btn choice-btn">90 seg</button>
+        </div>
+        <button id="memStartBtn" type="button" class="primary-btn btn-emerald">Comenzar memoria</button>
+      </div>
+
       <p id="memStatusText" class="instruction">Observa el orden en que se iluminan las casillas y repítelo.</p>
+
+      <div id="memSummaryView" class="summary-box summary-card hidden">
+        <div class="badge" style="color:#34d399;">¡Tiempo terminado!</div>
+        <div class="summary-grid">
+          <div><span class="small-desc">Nivel alcanzado</span><div id="memSumLevel" style="font-weight:700; margin-top:2px;">Nivel 1</div></div>
+          <div><span class="small-desc">Mejor nivel histórico</span><div id="memSumBestLevel" class="text-emerald" style="font-weight:700; margin-top:2px;">Nivel 1</div></div>
+          <div><span class="small-desc">Toque más rápido</span><div id="memSumFastest" class="text-amber" style="font-weight:700; margin-top:2px;">—</div></div>
+          <div><span class="small-desc">Promedio por toque</span><div id="memSumAvg" class="text-indigo" style="font-weight:700; margin-top:2px;">—</div></div>
+        </div>
+        <div id="memNewRecordBadge" class="hidden text-emerald" style="font-size:0.75rem; font-weight:700;">★ ¡Nuevo récord personal guardado!</div>
+      </div>
+
       <div id="memGrid" class="mem-grid"></div>
-      <button id="memStartBtn" type="button" class="primary-btn btn-emerald">Iniciar secuencia</button>
+
+      <div id="memFooter" class="footer-row">
+        <button id="memResetRecordsBtn" type="button" class="link-btn" style="margin-left:auto;">Borrar récords</button>
+      </div>
     </section>
 
     <!-- MINIJUEGO 3: CÁLCULO -->
     <section id="panel-math" class="panel hidden">
       <div class="sub-header">
-        <span class="sub-label">Velocidad de procesamiento</span>
+        <div class="sub-left">
+          <button id="mathExitBtn" type="button" class="exit-btn hidden">✕ Salir</button>
+          <span id="mathSubtitle" class="sub-label">Agilidad mental</span>
+        </div>
         <div class="score-pill pill-amber">Aciertos: <span id="mathScoreValue">0</span></div>
       </div>
+
       <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="stat-label">Tiempo</div>
-          <div id="mathTimerValue" class="stat-val">30s</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Más rápida</div>
-          <div id="mathFastestValue" class="stat-val text-emerald">—</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Mejor puntaje</div>
-          <div id="mathBestScoreValue" class="stat-val text-amber">—</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Tiempo</div><div id="mathTimerValue" class="stat-val">30s</div></div>
+        <div class="stat-box"><div class="stat-label">Acción rápida</div><div id="mathFastestValue" class="stat-val text-emerald">—</div></div>
+        <div class="stat-box"><div class="stat-label">Mejor prom.</div><div id="mathBestAvgValue" class="stat-val text-amber">—</div></div>
       </div>
+
+      <div id="mathSetupPanel" class="setup-box">
+        <div class="row-between">
+          <span class="small-title">Duración (segundos)</span>
+          <input id="mathCustomTimeInput" type="number" min="5" max="300" value="30" aria-label="Duración de Cálculo en segundos" class="num-input" />
+        </div>
+        <div class="btn-row-3">
+          <button type="button" data-math-time="15" class="math-preset-btn choice-btn">15 seg</button>
+          <button type="button" data-math-time="30" class="math-preset-btn choice-btn active-amber">30 seg</button>
+          <button type="button" data-math-time="60" class="math-preset-btn choice-btn">60 seg</button>
+        </div>
+        <button id="mathStartBtn" type="button" class="primary-btn btn-amber">Comenzar cálculo</button>
+      </div>
+
       <div class="stage-card">
-        <div id="mathPrompt" class="math-prompt">¿Listo?</div>
-        <p id="mathFeedback" class="feedback"></p>
+        <div id="mathPlayView" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+          <div id="mathPrompt" class="math-prompt">¿Listo?</div>
+          <p id="mathFeedback" class="feedback"></p>
+        </div>
+        <div id="mathSummaryView" class="summary-box hidden">
+          <div class="badge" style="color:#fbbf24;">¡Tiempo terminado!</div>
+          <div class="summary-grid">
+            <div><span class="small-desc">Aciertos / Precisión</span><div id="mathSumAccuracy" style="font-weight:700; margin-top:2px;">0 (0%)</div></div>
+            <div><span class="small-desc">Mejor puntaje</span><div id="mathSumBestScore" class="text-amber" style="font-weight:700; margin-top:2px;">0</div></div>
+            <div><span class="small-desc">Más rápida (partida)</span><div id="mathSumFastest" class="text-emerald" style="font-weight:700; margin-top:2px;">—</div></div>
+            <div><span class="small-desc">Promedio (partida)</span><div id="mathSumAvg" class="text-indigo" style="font-weight:700; margin-top:2px;">—</div></div>
+          </div>
+          <div id="mathNewRecordBadge" class="hidden text-emerald" style="font-size:0.75rem; font-weight:700;">★ ¡Nuevo récord personal guardado!</div>
+        </div>
       </div>
+
       <div class="color-grid-2">
         <button type="button" disabled class="math-opt-btn">—</button>
         <button type="button" disabled class="math-opt-btn">—</button>
         <button type="button" disabled class="math-opt-btn">—</button>
         <button type="button" disabled class="math-opt-btn">—</button>
       </div>
-      <button id="mathStartBtn" type="button" class="primary-btn btn-amber">Comenzar cálculo (30s)</button>
+
+      <div id="mathFooter" class="footer-row">
+        <button id="mathResetRecordsBtn" type="button" class="link-btn" style="margin-left:auto;">Borrar récords</button>
+      </div>
+    </section>
+
+    <!-- MINIJUEGO 4: PARES -->
+    <section id="panel-pairs" class="panel hidden">
+      <div class="sub-header">
+        <div class="sub-left">
+          <button id="pairsExitBtn" type="button" class="exit-btn hidden">✕ Salir</button>
+          <span id="pairsSubtitle" class="sub-label">Encuentra las parejas</span>
+        </div>
+        <div class="score-pill pill-sky">Pares: <span id="pairsScoreValue">0</span></div>
+      </div>
+
+      <div class="stats-grid-3">
+        <div class="stat-box"><div class="stat-label">Tiempo</div><div id="pairsTimerValue" class="stat-val">60s</div></div>
+        <div class="stat-box"><div class="stat-label">Par más rápido</div><div id="pairsFastestValue" class="stat-val text-emerald">—</div></div>
+        <div class="stat-box"><div class="stat-label">Mejor puntaje</div><div id="pairsBestScoreValue" class="stat-val text-sky">—</div></div>
+      </div>
+
+      <div id="pairsSetupPanel" class="setup-box">
+        <div class="row-between">
+          <span class="small-title">Duración (segundos)</span>
+          <input id="pairsCustomTimeInput" type="number" min="10" max="300" value="60" aria-label="Duración de Pares en segundos" class="num-input" />
+        </div>
+        <div class="btn-row-3">
+          <button type="button" data-pairs-time="30" class="pairs-preset-btn choice-btn">30 seg</button>
+          <button type="button" data-pairs-time="60" class="pairs-preset-btn choice-btn active-sky">60 seg</button>
+          <button type="button" data-pairs-time="90" class="pairs-preset-btn choice-btn">90 seg</button>
+        </div>
+        <button id="pairsStartBtn" type="button" class="primary-btn btn-sky">Comenzar pares</button>
+      </div>
+
+      <p id="pairsStatusText" class="instruction">Da vuelta dos cartas para encontrar las 6 parejas iguales.</p>
+
+      <div id="pairsSummaryView" class="summary-box summary-card hidden">
+        <div class="badge" style="color:#38bdf8;">¡Tiempo terminado!</div>
+        <div class="summary-grid">
+          <div><span class="small-desc">Pares encontrados</span><div id="pairsSumScore" style="font-weight:700; margin-top:2px;">0</div></div>
+          <div><span class="small-desc">Mejor puntaje</span><div id="pairsSumBest" class="text-sky" style="font-weight:700; margin-top:2px;">0</div></div>
+          <div><span class="small-desc">Par más rápido</span><div id="pairsSumFastest" class="text-emerald" style="font-weight:700; margin-top:2px;">—</div></div>
+          <div><span class="small-desc">Promedio por par</span><div id="pairsSumAvg" class="text-amber" style="font-weight:700; margin-top:2px;">—</div></div>
+        </div>
+        <div id="pairsNewRecordBadge" class="hidden text-emerald" style="font-size:0.75rem; font-weight:700;">★ ¡Nuevo récord personal guardado!</div>
+      </div>
+
+      <div id="pairsGrid" class="pairs-grid"></div>
+
+      <div id="pairsFooter" class="footer-row">
+        <button id="pairsResetRecordsBtn" type="button" class="link-btn" style="margin-left:auto;">Borrar récords</button>
+      </div>
     </section>
   </main>
 
   <script>
-    let isMuted = false;
-    let audioCtx = null;
-
+    let isMuted = false, audioCtx = null;
+    const appContainer = document.getElementById('appContainer');
+    const globalHeader = document.getElementById('globalHeader');
+    const mainTabs = document.getElementById('mainTabs');
     const muteBtn = document.getElementById('muteBtn');
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = {
       stroop: document.getElementById('panel-stroop'),
       memory: document.getElementById('panel-memory'),
-      math: document.getElementById('panel-math')
+      math: document.getElementById('panel-math'),
+      pairs: document.getElementById('panel-pairs')
     };
+
+    function enterFocusMode() {
+      globalHeader.classList.add('hidden');
+      mainTabs.classList.add('hidden');
+      appContainer.classList.add('focus-mode');
+    }
+
+    function exitFocusMode() {
+      globalHeader.classList.remove('hidden');
+      mainTabs.classList.remove('hidden');
+      appContainer.classList.remove('focus-mode');
+    }
 
     function playFreq(freq, duration = 0.15, type = 'sine') {
       if (isMuted) return;
@@ -433,9 +567,7 @@
       } catch (e) {}
     }
 
-    function playTone(isCorrect) {
-      playFreq(isCorrect ? 587.33 : 220, 0.16, isCorrect ? 'sine' : 'triangle');
-    }
+    function playTone(isCorrect) { playFreq(isCorrect ? 587.33 : 220, 0.16, isCorrect ? 'sine' : 'triangle'); }
 
     muteBtn.addEventListener('click', () => {
       isMuted = !isMuted;
@@ -445,15 +577,12 @@
     function switchTab(tabName) {
       if (!panels[tabName]) return;
       if (isPlaying) stopStroopToIdle();
-      stopMemoryTimers();
+      if (memPlaying) stopMemoryToIdle();
       if (mathPlaying) stopMathToIdle();
-
-      Object.keys(panels).forEach((key) => {
-        panels[key].classList.toggle('hidden', key !== tabName);
-      });
-      tabBtns.forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
-      });
+      if (pairsPlaying) stopPairsToIdle();
+      exitFocusMode();
+      Object.keys(panels).forEach((k) => panels[k].classList.toggle('hidden', k !== tabName));
+      tabBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabName));
     }
 
     tabBtns.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
@@ -467,19 +596,20 @@
       { id: 'naranja', label: 'NARANJA', name: 'Naranja', hex: '#f97316', btnClass: 'c-naranja' },
       { id: 'violeta', label: 'VIOLETA', name: 'Violeta', hex: '#a855f7', btnClass: 'c-violeta' }
     ];
-
     const LEVELS = {
       easy: { label: 'Fácil', desc: '4 colores · Ritmo tranquilo sin límite por palabra.', colorCount: 4, pauseMs: 380, wordLimitMs: null },
       medium: { label: 'Medio', desc: '6 colores · Transición más rápida entre estímulos.', colorCount: 6, pauseMs: 220, wordLimitMs: null },
       hard: { label: 'Difícil', desc: '6 colores · Máximo 2.2s por palabra o cuenta como fallo.', colorCount: 6, pauseMs: 140, wordLimitMs: 2200 }
     };
-
     const STORAGE_KEY = 'stroop_records_v2';
     let currentLevelKey = 'easy', selectedDuration = 30, timeLeft = 30, score = 0, totalAttempts = 0;
     let reactionTimes = [], roundStartTime = 0, currentInk = null, isLocked = false, isPlaying = false;
     let timerInterval = null, nextRoundTimeout = null, wordTimeout = null, wordBarInterval = null;
     let records = { bestActionMs: null, bestAvgMs: null, bestScore: 0 };
 
+    const stroopExitBtn = document.getElementById('stroopExitBtn');
+    const stroopSubtitle = document.getElementById('stroopSubtitle');
+    const stroopFooter = document.getElementById('stroopFooter');
     const wordDisplay = document.getElementById('wordDisplay');
     const feedbackText = document.getElementById('feedbackText');
     const scoreValue = document.getElementById('scoreValue');
@@ -507,7 +637,6 @@
     const newRecordBadge = document.getElementById('newRecordBadge');
 
     function getActiveColors() { return ALL_COLORS.slice(0, LEVELS[currentLevelKey].colorCount); }
-
     function renderColorButtons(enabled) {
       const colors = getActiveColors();
       colorGrid.className = colors.length === 6 ? 'color-grid-3' : 'color-grid-2';
@@ -523,159 +652,107 @@
         colorGrid.appendChild(btn);
       });
     }
-
-    function setButtonsEnabled(enabled) {
-      colorGrid.querySelectorAll('.color-btn').forEach((btn) => { btn.disabled = !enabled; });
-    }
-
+    function setButtonsEnabled(enabled) { colorGrid.querySelectorAll('.color-btn').forEach((b) => { b.disabled = !enabled; }); }
     function setLevel(levelKey) {
       if (!LEVELS[levelKey]) return;
       currentLevelKey = levelKey;
       levelDesc.textContent = LEVELS[levelKey].desc;
-      levelBtns.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-level') === levelKey));
+      levelBtns.forEach((b) => b.classList.toggle('active-indigo', b.getAttribute('data-level') === levelKey));
       if (!isPlaying) renderColorButtons(false);
     }
-
     function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           records = {
-            bestActionMs: typeof parsed.bestActionMs === 'number' ? parsed.bestActionMs : null,
-            bestAvgMs: typeof parsed.bestAvgMs === 'number' ? parsed.bestAvgMs : null,
-            bestScore: typeof parsed.bestScore === 'number' ? parsed.bestScore : 0
+            bestActionMs: typeof p.bestActionMs === 'number' ? p.bestActionMs : null,
+            bestAvgMs: typeof p.bestAvgMs === 'number' ? p.bestAvgMs : null,
+            bestScore: typeof p.bestScore === 'number' ? p.bestScore : 0
           };
         }
       } catch (e) {}
       renderRecordsHeader();
     }
-
-    function saveRecords() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
-    }
-
+    function saveRecords() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {} }
     function renderRecordsHeader() {
       bestActionValue.textContent = records.bestActionMs !== null ? records.bestActionMs + ' ms' : '—';
       bestAvgValue.textContent = records.bestAvgMs !== null ? records.bestAvgMs + ' ms' : '—';
     }
-
     function setDuration(seconds) {
       const clamped = Math.max(5, Math.min(300, Math.round(Number(seconds) || 30)));
       selectedDuration = clamped;
       customTimeInput.value = String(clamped);
-      if (!isPlaying) {
-        timeLeft = clamped;
-        timerValue.textContent = timeLeft + 's';
-      }
-      presetTimeBtns.forEach((btn) => btn.classList.toggle('active', Number(btn.getAttribute('data-time')) === clamped));
+      if (!isPlaying) { timeLeft = clamped; timerValue.textContent = timeLeft + 's'; }
+      presetTimeBtns.forEach((b) => b.classList.toggle('active-indigo', Number(b.getAttribute('data-time')) === clamped));
     }
-
     function clearWordTimers() {
       if (wordTimeout) { clearTimeout(wordTimeout); wordTimeout = null; }
       if (wordBarInterval) { clearInterval(wordBarInterval); wordBarInterval = null; }
     }
-
     function clearTimers() {
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       if (nextRoundTimeout) { clearTimeout(nextRoundTimeout); nextRoundTimeout = null; }
       clearWordTimers();
     }
-
     function stopStroopToIdle() {
-      clearTimers();
-      isPlaying = false;
-      isLocked = false;
-      setButtonsEnabled(false);
-      wordTimerBarWrap.classList.add('hidden');
-      setupPanel.classList.remove('hidden');
-      restartBtn.classList.add('hidden');
-      timerValue.textContent = selectedDuration + 's';
-      wordDisplay.textContent = 'LISTO';
-      wordDisplay.style.color = '#64748b';
-      feedbackText.textContent = '';
+      clearTimers(); isPlaying = false; isLocked = false; setButtonsEnabled(false);
+      wordTimerBarWrap.classList.add('hidden'); stroopExitBtn.classList.add('hidden');
+      stroopSubtitle.classList.remove('hidden'); stroopFooter.classList.remove('hidden');
+      setupPanel.classList.remove('hidden'); restartBtn.classList.add('hidden');
+      timerValue.textContent = selectedDuration + 's'; wordDisplay.textContent = 'LISTO';
+      wordDisplay.style.color = '#64748b'; feedbackText.textContent = ''; exitFocusMode();
     }
-
     function startGame() {
-      clearTimers();
-      setDuration(customTimeInput.value);
-      isPlaying = true;
-      isLocked = false;
-      score = 0;
-      totalAttempts = 0;
-      reactionTimes = [];
-      timeLeft = selectedDuration;
-      scoreValue.textContent = '0';
-      timerValue.textContent = timeLeft + 's';
-      feedbackText.textContent = '';
-      feedbackText.className = 'feedback';
-
-      setupPanel.classList.add('hidden');
-      summaryView.classList.add('hidden');
-      playView.classList.remove('hidden');
-      restartBtn.classList.remove('hidden');
+      clearTimers(); setDuration(customTimeInput.value); enterFocusMode();
+      isPlaying = true; isLocked = false; score = 0; totalAttempts = 0; reactionTimes = []; timeLeft = selectedDuration;
+      scoreValue.textContent = '0'; timerValue.textContent = timeLeft + 's';
+      feedbackText.textContent = ''; feedbackText.className = 'feedback';
+      setupPanel.classList.add('hidden'); stroopSubtitle.classList.add('hidden');
+      stroopExitBtn.classList.remove('hidden'); stroopFooter.classList.add('hidden');
+      summaryView.classList.add('hidden'); playView.classList.remove('hidden');
       wordTimerBarWrap.classList.toggle('hidden', !LEVELS[currentLevelKey].wordLimitMs);
-
-      renderColorButtons(true);
-      nextRound();
-
+      renderColorButtons(true); nextRound();
       timerInterval = setInterval(() => {
-        timeLeft -= 1;
-        timerValue.textContent = Math.max(0, timeLeft) + 's';
+        timeLeft -= 1; timerValue.textContent = Math.max(0, timeLeft) + 's';
         if (timeLeft <= 0) endGame();
       }, 1000);
     }
-
     function endGame() {
-      clearTimers();
-      isPlaying = false;
-      isLocked = true;
-      setButtonsEnabled(false);
-      wordTimerBarWrap.classList.add('hidden');
-
+      clearTimers(); isPlaying = false; isLocked = true; setButtonsEnabled(false);
+      wordTimerBarWrap.classList.add('hidden'); stroopExitBtn.classList.add('hidden');
+      stroopSubtitle.classList.remove('hidden'); stroopFooter.classList.remove('hidden'); exitFocusMode();
       const accuracy = totalAttempts > 0 ? Math.round((score / totalAttempts) * 100) : 0;
       const fastestMs = reactionTimes.length > 0 ? Math.min(...reactionTimes) : null;
       const avgMs = reactionTimes.length > 0 ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : null;
-
       let beatRecord = false;
       if (fastestMs !== null && (records.bestActionMs === null || fastestMs < records.bestActionMs)) { records.bestActionMs = fastestMs; beatRecord = true; }
       if (avgMs !== null && (records.bestAvgMs === null || avgMs < records.bestAvgMs)) { records.bestAvgMs = avgMs; beatRecord = true; }
       if (score > records.bestScore) { records.bestScore = score; beatRecord = true; }
       if (beatRecord) { saveRecords(); renderRecordsHeader(); }
-
       summaryLevelTag.textContent = LEVELS[currentLevelKey].label;
       summaryAccuracy.textContent = score + ' (' + accuracy + '%)';
       summaryBestScore.textContent = String(records.bestScore);
       summaryFastest.textContent = fastestMs !== null ? fastestMs + ' ms' : '—';
       summaryAvg.textContent = avgMs !== null ? avgMs + ' ms' : '—';
       newRecordBadge.classList.toggle('hidden', !beatRecord);
-
-      playView.classList.add('hidden');
-      summaryView.classList.remove('hidden');
-      setupPanel.classList.remove('hidden');
+      playView.classList.add('hidden'); summaryView.classList.remove('hidden');
+      setupPanel.classList.remove('hidden'); restartBtn.classList.remove('hidden');
       startBtn.textContent = 'Jugar de nuevo';
     }
-
     function handleWordTimeout() {
       if (!isPlaying || isLocked) return;
-      isLocked = true;
-      totalAttempts += 1;
-      clearWordTimers();
-      playTone(false);
+      isLocked = true; totalAttempts += 1; clearWordTimers(); playTone(false);
       feedbackText.textContent = '¡Muy lento! Era ' + currentInk.name;
       feedbackText.className = 'feedback text-rose';
       nextRoundTimeout = setTimeout(() => {
         if (!isPlaying) return;
-        feedbackText.textContent = '';
-        feedbackText.className = 'feedback';
-        nextRound();
+        feedbackText.textContent = ''; feedbackText.className = 'feedback'; nextRound();
       }, LEVELS[currentLevelKey].pauseMs);
     }
-
     function nextRound() {
       if (!isPlaying) return;
-      clearWordTimers();
-      isLocked = false;
+      clearWordTimers(); isLocked = false;
       const colors = getActiveColors();
       const wordObj = colors[Math.floor(Math.random() * colors.length)];
       let inkObj = colors[Math.floor(Math.random() * colors.length)];
@@ -683,13 +760,8 @@
         const others = colors.filter((c) => c.id !== wordObj.id);
         inkObj = others[Math.floor(Math.random() * others.length)];
       }
-      currentInk = inkObj;
-      wordDisplay.textContent = wordObj.label;
-      wordDisplay.style.color = inkObj.hex;
-      wordDisplay.classList.remove('pop-in');
-      void wordDisplay.offsetWidth;
-      wordDisplay.classList.add('pop-in');
-
+      currentInk = inkObj; wordDisplay.textContent = wordObj.label; wordDisplay.style.color = inkObj.hex;
+      wordDisplay.classList.remove('pop-in'); void wordDisplay.offsetWidth; wordDisplay.classList.add('pop-in');
       roundStartTime = performance.now();
       const limit = LEVELS[currentLevelKey].wordLimitMs;
       if (limit) {
@@ -701,183 +773,276 @@
         wordTimeout = setTimeout(handleWordTimeout, limit);
       }
     }
-
     function handleAnswer(selectedId) {
       if (!isPlaying || isLocked || !currentInk) return;
-      isLocked = true;
-      clearWordTimers();
-      totalAttempts += 1;
+      isLocked = true; clearWordTimers(); totalAttempts += 1;
       const elapsedMs = Math.max(1, Math.round(performance.now() - roundStartTime));
       const isCorrect = selectedId === currentInk.id;
       playTone(isCorrect);
-
       if (isCorrect) {
-        score += 1;
-        reactionTimes.push(elapsedMs);
-        scoreValue.textContent = String(score);
+        score += 1; reactionTimes.push(elapsedMs); scoreValue.textContent = String(score);
         feedbackText.textContent = '¡Correcto! (' + elapsedMs + ' ms)';
         feedbackText.className = 'feedback text-emerald';
         if (records.bestActionMs === null || elapsedMs < records.bestActionMs) {
-          records.bestActionMs = elapsedMs;
-          saveRecords();
-          renderRecordsHeader();
+          records.bestActionMs = elapsedMs; saveRecords(); renderRecordsHeader();
         }
       } else {
         feedbackText.textContent = 'Era ' + currentInk.name;
         feedbackText.className = 'feedback text-rose';
       }
-
       nextRoundTimeout = setTimeout(() => {
         if (!isPlaying) return;
-        feedbackText.textContent = '';
-        feedbackText.className = 'feedback';
-        nextRound();
+        feedbackText.textContent = ''; feedbackText.className = 'feedback'; nextRound();
       }, LEVELS[currentLevelKey].pauseMs);
     }
 
-    levelBtns.forEach((btn) => btn.addEventListener('click', () => setLevel(btn.getAttribute('data-level'))));
-    presetTimeBtns.forEach((btn) => btn.addEventListener('click', () => setDuration(btn.getAttribute('data-time'))));
+    levelBtns.forEach((b) => b.addEventListener('click', () => setLevel(b.getAttribute('data-level'))));
+    presetTimeBtns.forEach((b) => b.addEventListener('click', () => setDuration(b.getAttribute('data-time'))));
     customTimeInput.addEventListener('change', () => setDuration(customTimeInput.value));
     startBtn.addEventListener('click', startGame);
     restartBtn.addEventListener('click', startGame);
+    stroopExitBtn.addEventListener('click', stopStroopToIdle);
     resetRecordsBtn.addEventListener('click', () => {
       records = { bestActionMs: null, bestAvgMs: null, bestScore: 0 };
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       renderRecordsHeader();
       if (!isPlaying && !summaryView.classList.contains('hidden')) {
-        summaryBestScore.textContent = '0';
-        newRecordBadge.classList.add('hidden');
+        summaryBestScore.textContent = '0'; newRecordBadge.classList.add('hidden');
       }
     });
 
-    // MEMORIA VISUAL
-    const MEM_STORAGE_KEY = 'memory_best_level_v1';
+    // MEMORIA
+    const MEM_STORAGE_KEY = 'memory_records_v2';
     const MEM_FREQS = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33];
-    let memLevel = 1, memBestLevel = 0, memSequence = [], memUserIndex = 0, memCanClick = false, memTimeouts = [];
+    let memSelectedDuration = 60, memTimeLeft = 60, memPlaying = false;
+    let memLevel = 1, memSequence = [], memUserIndex = 0, memCanClick = false;
+    let memTimeouts = [], memTimerInterval = null, memTapStartTime = 0, memTapTimes = [];
+    let memRecords = { bestLevel: 0, bestTapMs: null, bestAvgMs: null };
+
+    const memExitBtn = document.getElementById('memExitBtn');
+    const memSubtitle = document.getElementById('memSubtitle');
+    const memSetupPanel = document.getElementById('memSetupPanel');
+    const memCustomTimeInput = document.getElementById('memCustomTimeInput');
+    const memPresetBtns = document.querySelectorAll('.mem-preset-btn');
+    const memTimerValue = document.getElementById('memTimerValue');
     const memLevelValue = document.getElementById('memLevelValue');
-    const memLengthValue = document.getElementById('memLengthValue');
     const memBestValue = document.getElementById('memBestValue');
+    const memFastestValue = document.getElementById('memFastestValue');
     const memStatusText = document.getElementById('memStatusText');
     const memGrid = document.getElementById('memGrid');
     const memStartBtn = document.getElementById('memStartBtn');
+    const memSummaryView = document.getElementById('memSummaryView');
+    const memSumLevel = document.getElementById('memSumLevel');
+    const memSumBestLevel = document.getElementById('memSumBestLevel');
+    const memSumFastest = document.getElementById('memSumFastest');
+    const memSumAvg = document.getElementById('memSumAvg');
+    const memNewRecordBadge = document.getElementById('memNewRecordBadge');
+    const memFooter = document.getElementById('memFooter');
+    const memResetRecordsBtn = document.getElementById('memResetRecordsBtn');
 
-    function loadMemBest() {
-      try { const v = Number(localStorage.getItem(MEM_STORAGE_KEY) || 0); if (v > 0) memBestLevel = v; } catch (e) {}
-      memBestValue.textContent = memBestLevel > 0 ? 'Nivel ' + memBestLevel : '—';
+    function loadMemRecords() {
+      try {
+        const raw = localStorage.getItem(MEM_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          memRecords = {
+            bestLevel: typeof p.bestLevel === 'number' ? p.bestLevel : 0,
+            bestTapMs: typeof p.bestTapMs === 'number' ? p.bestTapMs : null,
+            bestAvgMs: typeof p.bestAvgMs === 'number' ? p.bestAvgMs : null
+          };
+        }
+      } catch (e) {}
+      renderMemRecordsHeader();
     }
-    function saveMemBest() {
-      try { localStorage.setItem(MEM_STORAGE_KEY, String(memBestLevel)); } catch (e) {}
-      memBestValue.textContent = 'Nivel ' + memBestLevel;
+    function saveMemRecords() { try { localStorage.setItem(MEM_STORAGE_KEY, JSON.stringify(memRecords)); } catch (e) {} }
+    function renderMemRecordsHeader() {
+      memBestValue.textContent = memRecords.bestLevel > 0 ? 'Nivel ' + memRecords.bestLevel : '—';
+      memFastestValue.textContent = memRecords.bestTapMs !== null ? memRecords.bestTapMs + ' ms' : '—';
     }
-    function stopMemoryTimers() { memTimeouts.forEach((id) => clearTimeout(id)); memTimeouts = []; memCanClick = false; }
-
+    function setMemDuration(seconds) {
+      const clamped = Math.max(10, Math.min(300, Math.round(Number(seconds) || 60)));
+      memSelectedDuration = clamped; memCustomTimeInput.value = String(clamped);
+      if (!memPlaying) { memTimeLeft = clamped; memTimerValue.textContent = memTimeLeft + 's'; }
+      memPresetBtns.forEach((b) => b.classList.toggle('active-emerald', Number(b.getAttribute('data-mem-time')) === clamped));
+    }
+    function clearMemoryTimers() { memTimeouts.forEach((id) => clearTimeout(id)); memTimeouts = []; memCanClick = false; }
+    function clearMemAllTimers() { clearMemoryTimers(); if (memTimerInterval) { clearInterval(memTimerInterval); memTimerInterval = null; } }
+    function stopMemoryToIdle() {
+      clearMemAllTimers(); memPlaying = false; memExitBtn.classList.add('hidden');
+      memSubtitle.classList.remove('hidden'); memSetupPanel.classList.remove('hidden'); memFooter.classList.remove('hidden');
+      memTimerValue.textContent = memSelectedDuration + 's';
+      memStatusText.textContent = 'Observa el orden en que se iluminan las casillas y repítelo.';
+      exitFocusMode();
+    }
     function buildMemoryGrid() {
       memGrid.innerHTML = '';
       for (let i = 0; i < 9; i++) {
         const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.setAttribute('data-tile', String(i));
+        tile.type = 'button'; tile.setAttribute('data-tile', String(i));
         tile.setAttribute('aria-label', 'Casilla ' + (i + 1));
         tile.className = 'mem-tile';
         tile.addEventListener('click', () => handleMemoryTap(i));
         memGrid.appendChild(tile);
       }
     }
-
     function flashTile(idx, stateClass = 'lit') {
       const tile = memGrid.querySelector('[data-tile="' + idx + '"]');
       if (!tile) return;
       tile.className = 'mem-tile ' + stateClass;
       playFreq(MEM_FREQS[idx], 0.14, 'sine');
-      const t = setTimeout(() => { tile.className = 'mem-tile'; }, 320);
-      memTimeouts.push(t);
+      memTimeouts.push(setTimeout(() => { tile.className = 'mem-tile'; }, 320));
     }
-
-    function startMemoryGame() { stopMemoryTimers(); memLevel = 1; memSequence = []; memStartBtn.textContent = 'Reiniciar secuencia'; startMemoryRound(); }
-
-    function startMemoryRound() {
-      stopMemoryTimers();
+    function startMemoryGame() {
+      clearMemAllTimers(); setMemDuration(memCustomTimeInput.value); enterFocusMode();
+      memPlaying = true; memLevel = 1; memSequence = []; memTapTimes = []; memTimeLeft = memSelectedDuration;
+      memTimerValue.textContent = memTimeLeft + 's';
+      memSetupPanel.classList.add('hidden'); memSummaryView.classList.add('hidden');
+      memSubtitle.classList.add('hidden'); memExitBtn.classList.remove('hidden'); memFooter.classList.add('hidden');
+      memTimerInterval = setInterval(() => {
+        memTimeLeft -= 1; memTimerValue.textContent = Math.max(0, memTimeLeft) + 's';
+        if (memTimeLeft <= 0) endMemoryGame();
+      }, 1000);
+      startMemoryRound(true);
+    }
+    function startMemoryRound(generateNew = true) {
+      if (!memPlaying) return;
+      clearMemoryTimers();
       const targetLen = memLevel + 2;
-      memSequence = [];
-      for (let i = 0; i < targetLen; i++) memSequence.push(Math.floor(Math.random() * 9));
-      memUserIndex = 0;
-      memLevelValue.textContent = String(memLevel);
-      memLengthValue.textContent = targetLen + ' casillas';
-      memStatusText.textContent = 'Memoriza la secuencia...';
-
+      if (generateNew || memSequence.length === 0) {
+        memSequence = [];
+        for (let i = 0; i < targetLen; i++) memSequence.push(Math.floor(Math.random() * 9));
+      }
+      memUserIndex = 0; memLevelValue.textContent = String(memLevel);
+      memStatusText.textContent = 'Observa la secuencia (' + targetLen + ' casillas)...';
       memSequence.forEach((tileIdx, step) => {
-        const t = setTimeout(() => {
+        memTimeouts.push(setTimeout(() => {
+          if (!memPlaying) return;
           flashTile(tileIdx, 'lit');
           if (step === memSequence.length - 1) {
-            const readyT = setTimeout(() => {
-              memCanClick = true;
-              memStatusText.textContent = '¡Tu turno! Repite las ' + targetLen + ' casillas.';
-            }, 420);
-            memTimeouts.push(readyT);
+            memTimeouts.push(setTimeout(() => {
+              if (!memPlaying) return;
+              memCanClick = true; memTapStartTime = performance.now();
+              memStatusText.textContent = '¡Tu turno! Toca las ' + targetLen + ' casillas en orden.';
+            }, 420));
           }
-        }, 500 + step * 520);
-        memTimeouts.push(t);
+        }, 450 + step * 520));
       });
     }
-
     function handleMemoryTap(idx) {
-      if (!memCanClick) return;
+      if (!memPlaying || !memCanClick) return;
+      const elapsed = Math.max(1, Math.round(performance.now() - memTapStartTime));
       if (idx === memSequence[memUserIndex]) {
-        flashTile(idx, 'lit');
-        memUserIndex += 1;
+        memTapTimes.push(elapsed);
+        if (memRecords.bestTapMs === null || elapsed < memRecords.bestTapMs) {
+          memRecords.bestTapMs = elapsed; saveMemRecords(); renderMemRecordsHeader();
+        }
+        flashTile(idx, 'lit'); memUserIndex += 1; memTapStartTime = performance.now();
         if (memUserIndex >= memSequence.length) {
           memCanClick = false;
-          if (memLevel > memBestLevel) { memBestLevel = memLevel; saveMemBest(); }
-          memStatusText.textContent = '¡Excelente! Pasando al nivel ' + (memLevel + 1) + '...';
-          memLevel += 1;
-          memTimeouts.push(setTimeout(startMemoryRound, 900));
+          if (memLevel > memRecords.bestLevel) { memRecords.bestLevel = memLevel; saveMemRecords(); renderMemRecordsHeader(); }
+          memStatusText.textContent = '¡Muy bien! Subiendo al nivel ' + (memLevel + 1) + '...';
+          memLevel += 1; memTimeouts.push(setTimeout(() => startMemoryRound(true), 800));
         }
       } else {
-        memCanClick = false;
-        flashTile(idx, 'err');
-        playTone(false);
-        memStatusText.textContent = 'Fallaste en el nivel ' + memLevel + '. Pulsa "Reiniciar secuencia" para intentarlo de nuevo.';
+        memCanClick = false; flashTile(idx, 'err'); playTone(false);
+        memStatusText.textContent = '¡Casi! Mira de nuevo la secuencia e inténtalo otra vez.';
+        memTimeouts.push(setTimeout(() => startMemoryRound(false), 950));
       }
     }
+    function endMemoryGame() {
+      clearMemAllTimers(); memPlaying = false; memExitBtn.classList.add('hidden');
+      memSubtitle.classList.remove('hidden'); memSetupPanel.classList.remove('hidden'); memFooter.classList.remove('hidden');
+      exitFocusMode();
+      const fastestMs = memTapTimes.length > 0 ? Math.min(...memTapTimes) : null;
+      const avgMs = memTapTimes.length > 0 ? Math.round(memTapTimes.reduce((a, b) => a + b, 0) / memTapTimes.length) : null;
+      let beatRecord = false;
+      if (memLevel > memRecords.bestLevel) { memRecords.bestLevel = memLevel; beatRecord = true; }
+      if (fastestMs !== null && (memRecords.bestTapMs === null || fastestMs < memRecords.bestTapMs)) { memRecords.bestTapMs = fastestMs; beatRecord = true; }
+      if (avgMs !== null && (memRecords.bestAvgMs === null || avgMs < memRecords.bestAvgMs)) { memRecords.bestAvgMs = avgMs; beatRecord = true; }
+      if (beatRecord) { saveMemRecords(); renderMemRecordsHeader(); }
+      memSumLevel.textContent = 'Nivel ' + memLevel; memSumBestLevel.textContent = 'Nivel ' + memRecords.bestLevel;
+      memSumFastest.textContent = fastestMs !== null ? fastestMs + ' ms' : '—';
+      memSumAvg.textContent = avgMs !== null ? avgMs + ' ms' : '—';
+      memNewRecordBadge.classList.toggle('hidden', !beatRecord);
+      memSummaryView.classList.remove('hidden');
+      memStatusText.textContent = 'Partida finalizada. Puedes ajustar el tiempo o volver a jugar.';
+      memStartBtn.textContent = 'Jugar de nuevo';
+    }
+    memPresetBtns.forEach((b) => b.addEventListener('click', () => setMemDuration(b.getAttribute('data-mem-time'))));
+    memCustomTimeInput.addEventListener('change', () => setMemDuration(memCustomTimeInput.value));
     memStartBtn.addEventListener('click', startMemoryGame);
+    memExitBtn.addEventListener('click', stopMemoryToIdle);
+    memResetRecordsBtn.addEventListener('click', () => {
+      memRecords = { bestLevel: 0, bestTapMs: null, bestAvgMs: null };
+      try { localStorage.removeItem(MEM_STORAGE_KEY); } catch (e) {}
+      renderMemRecordsHeader(); memNewRecordBadge.classList.add('hidden');
+    });
 
-    // CÁLCULO RÁPIDO
-    const MATH_BEST_KEY = 'math_best_score_v1', MATH_FAST_KEY = 'math_fastest_ms_v1';
-    let mathPlaying = false, mathTimeLeft = 30, mathScore = 0, mathBestScore = 0, mathFastestMs = null;
-    let mathAnswer = 0, mathRoundStart = 0, mathInterval = null, mathNextTimeout = null, mathLocked = false;
+    // CÁLCULO
+    const MATH_STORAGE_KEY = 'math_records_v2';
+    let mathSelectedDuration = 30, mathPlaying = false, mathTimeLeft = 30, mathScore = 0, mathAttempts = 0;
+    let mathTimes = [], mathAnswer = 0, mathRoundStart = 0, mathInterval = null, mathNextTimeout = null, mathLocked = false;
+    let mathRecords = { bestScore: 0, bestActionMs: null, bestAvgMs: null };
 
+    const mathExitBtn = document.getElementById('mathExitBtn');
+    const mathSubtitle = document.getElementById('mathSubtitle');
+    const mathSetupPanel = document.getElementById('mathSetupPanel');
+    const mathCustomTimeInput = document.getElementById('mathCustomTimeInput');
+    const mathPresetBtns = document.querySelectorAll('.math-preset-btn');
     const mathScoreValue = document.getElementById('mathScoreValue');
     const mathTimerValue = document.getElementById('mathTimerValue');
     const mathFastestValue = document.getElementById('mathFastestValue');
-    const mathBestScoreValue = document.getElementById('mathBestScoreValue');
+    const mathBestAvgValue = document.getElementById('mathBestAvgValue');
+    const mathPlayView = document.getElementById('mathPlayView');
     const mathPrompt = document.getElementById('mathPrompt');
     const mathFeedback = document.getElementById('mathFeedback');
+    const mathSummaryView = document.getElementById('mathSummaryView');
+    const mathSumAccuracy = document.getElementById('mathSumAccuracy');
+    const mathSumBestScore = document.getElementById('mathSumBestScore');
+    const mathSumFastest = document.getElementById('mathSumFastest');
+    const mathSumAvg = document.getElementById('mathSumAvg');
+    const mathNewRecordBadge = document.getElementById('mathNewRecordBadge');
     const mathOptBtns = document.querySelectorAll('.math-opt-btn');
     const mathStartBtn = document.getElementById('mathStartBtn');
+    const mathFooter = document.getElementById('mathFooter');
+    const mathResetRecordsBtn = document.getElementById('mathResetRecordsBtn');
 
     function loadMathRecords() {
       try {
-        mathBestScore = Number(localStorage.getItem(MATH_BEST_KEY) || 0);
-        const fastRaw = localStorage.getItem(MATH_FAST_KEY);
-        mathFastestMs = fastRaw ? Number(fastRaw) : null;
+        const raw = localStorage.getItem(MATH_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          mathRecords = {
+            bestScore: typeof p.bestScore === 'number' ? p.bestScore : 0,
+            bestActionMs: typeof p.bestActionMs === 'number' ? p.bestActionMs : null,
+            bestAvgMs: typeof p.bestAvgMs === 'number' ? p.bestAvgMs : null
+          };
+        }
       } catch (e) {}
-      mathBestScoreValue.textContent = mathBestScore > 0 ? String(mathBestScore) : '—';
-      mathFastestValue.textContent = mathFastestMs ? mathFastestMs + ' ms' : '—';
+      renderMathRecordsHeader();
     }
-
-    function stopMathToIdle() {
+    function saveMathRecords() { try { localStorage.setItem(MATH_STORAGE_KEY, JSON.stringify(mathRecords)); } catch (e) {} }
+    function renderMathRecordsHeader() {
+      mathFastestValue.textContent = mathRecords.bestActionMs !== null ? mathRecords.bestActionMs + ' ms' : '—';
+      mathBestAvgValue.textContent = mathRecords.bestAvgMs !== null ? mathRecords.bestAvgMs + ' ms' : '—';
+    }
+    function setMathDuration(seconds) {
+      const clamped = Math.max(5, Math.min(300, Math.round(Number(seconds) || 30)));
+      mathSelectedDuration = clamped; mathCustomTimeInput.value = String(clamped);
+      if (!mathPlaying) { mathTimeLeft = clamped; mathTimerValue.textContent = mathTimeLeft + 's'; }
+      mathPresetBtns.forEach((b) => b.classList.toggle('active-amber', Number(b.getAttribute('data-math-time')) === clamped));
+    }
+    function clearMathTimers() {
       if (mathInterval) { clearInterval(mathInterval); mathInterval = null; }
       if (mathNextTimeout) { clearTimeout(mathNextTimeout); mathNextTimeout = null; }
-      mathPlaying = false;
-      mathLocked = false;
-      mathTimerValue.textContent = '30s';
-      mathPrompt.textContent = '¿Listo?';
-      mathPrompt.style.color = '#94a3b8';
-      mathFeedback.textContent = '';
-      mathFeedback.className = 'feedback';
-      mathOptBtns.forEach((b) => { b.disabled = true; b.textContent = '—'; });
     }
-
+    function stopMathToIdle() {
+      clearMathTimers(); mathPlaying = false; mathLocked = false; mathExitBtn.classList.add('hidden');
+      mathSubtitle.classList.remove('hidden'); mathSetupPanel.classList.remove('hidden'); mathFooter.classList.remove('hidden');
+      mathTimerValue.textContent = mathSelectedDuration + 's'; mathPrompt.textContent = '¿Listo?';
+      mathPrompt.style.color = '#94a3b8'; mathFeedback.textContent = '';
+      mathOptBtns.forEach((b) => { b.disabled = true; b.textContent = '—'; }); exitFocusMode();
+    }
     function nextMathRound() {
       if (!mathPlaying) return;
       mathLocked = false;
@@ -887,14 +1052,8 @@
       if (op === '+') { a = Math.floor(Math.random() * 25) + 4; b = Math.floor(Math.random() * 25) + 4; ans = a + b; }
       else if (op === '-') { a = Math.floor(Math.random() * 25) + 12; b = Math.floor(Math.random() * (a - 2)) + 2; ans = a - b; }
       else { a = Math.floor(Math.random() * 8) + 2; b = Math.floor(Math.random() * 8) + 2; ans = a * b; }
-
-      mathAnswer = ans;
-      mathPrompt.textContent = a + ' ' + op + ' ' + b + ' = ?';
-      mathPrompt.style.color = '#ffffff';
-      mathPrompt.classList.remove('pop-in');
-      void mathPrompt.offsetWidth;
-      mathPrompt.classList.add('pop-in');
-
+      mathAnswer = ans; mathPrompt.textContent = a + ' ' + op + ' ' + b + ' = ?'; mathPrompt.style.color = '#ffffff';
+      mathPrompt.classList.remove('pop-in'); void mathPrompt.offsetWidth; mathPrompt.classList.add('pop-in');
       const choices = new Set([ans]);
       while (choices.size < 4) {
         const offset = Math.floor(Math.random() * 9) - 4;
@@ -903,86 +1062,242 @@
       }
       const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
       mathOptBtns.forEach((btn, idx) => {
-        btn.disabled = false;
-        btn.textContent = String(shuffled[idx]);
-        btn.setAttribute('data-val', String(shuffled[idx]));
+        btn.disabled = false; btn.textContent = String(shuffled[idx]); btn.setAttribute('data-val', String(shuffled[idx]));
       });
       mathRoundStart = performance.now();
     }
-
     function startMathGame() {
-      stopMathToIdle();
-      mathPlaying = true;
-      mathTimeLeft = 30;
-      mathScore = 0;
-      mathScoreValue.textContent = '0';
-      mathTimerValue.textContent = '30s';
-      mathStartBtn.textContent = 'Reiniciar cálculo';
+      clearMathTimers(); setMathDuration(mathCustomTimeInput.value); enterFocusMode();
+      mathPlaying = true; mathLocked = false; mathTimeLeft = mathSelectedDuration; mathScore = 0; mathAttempts = 0; mathTimes = [];
+      mathScoreValue.textContent = '0'; mathTimerValue.textContent = mathTimeLeft + 's'; mathFeedback.textContent = '';
+      mathSetupPanel.classList.add('hidden'); mathSummaryView.classList.add('hidden'); mathPlayView.classList.remove('hidden');
+      mathSubtitle.classList.add('hidden'); mathExitBtn.classList.remove('hidden'); mathFooter.classList.add('hidden');
       nextMathRound();
       mathInterval = setInterval(() => {
-        mathTimeLeft -= 1;
-        mathTimerValue.textContent = Math.max(0, mathTimeLeft) + 's';
+        mathTimeLeft -= 1; mathTimerValue.textContent = Math.max(0, mathTimeLeft) + 's';
         if (mathTimeLeft <= 0) endMathGame();
       }, 1000);
     }
-
     function endMathGame() {
-      if (mathInterval) { clearInterval(mathInterval); mathInterval = null; }
-      if (mathNextTimeout) { clearTimeout(mathNextTimeout); mathNextTimeout = null; }
-      mathPlaying = false;
-      mathLocked = true;
+      clearMathTimers(); mathPlaying = false; mathLocked = true;
       mathOptBtns.forEach((b) => { b.disabled = true; });
-      mathPrompt.textContent = 'Puntaje: ' + mathScore;
-      mathFeedback.textContent = '¡Partida finalizada!';
-      mathFeedback.className = 'feedback text-amber';
-      if (mathScore > mathBestScore) {
-        mathBestScore = mathScore;
-        try { localStorage.setItem(MATH_BEST_KEY, String(mathBestScore)); } catch (e) {}
-        mathBestScoreValue.textContent = String(mathBestScore);
-      }
-      mathStartBtn.textContent = 'Jugar de nuevo (30s)';
+      mathExitBtn.classList.add('hidden'); mathSubtitle.classList.remove('hidden');
+      mathSetupPanel.classList.remove('hidden'); mathFooter.classList.remove('hidden'); exitFocusMode();
+      const accuracy = mathAttempts > 0 ? Math.round((mathScore / mathAttempts) * 100) : 0;
+      const fastestMs = mathTimes.length > 0 ? Math.min(...mathTimes) : null;
+      const avgMs = mathTimes.length > 0 ? Math.round(mathTimes.reduce((a, b) => a + b, 0) / mathTimes.length) : null;
+      let beatRecord = false;
+      if (fastestMs !== null && (mathRecords.bestActionMs === null || fastestMs < mathRecords.bestActionMs)) { mathRecords.bestActionMs = fastestMs; beatRecord = true; }
+      if (avgMs !== null && (mathRecords.bestAvgMs === null || avgMs < mathRecords.bestAvgMs)) { mathRecords.bestAvgMs = avgMs; beatRecord = true; }
+      if (mathScore > mathRecords.bestScore) { mathRecords.bestScore = mathScore; beatRecord = true; }
+      if (beatRecord) { saveMathRecords(); renderMathRecordsHeader(); }
+      mathSumAccuracy.textContent = mathScore + ' (' + accuracy + '%)';
+      mathSumBestScore.textContent = String(mathRecords.bestScore);
+      mathSumFastest.textContent = fastestMs !== null ? fastestMs + ' ms' : '—';
+      mathSumAvg.textContent = avgMs !== null ? avgMs + ' ms' : '—';
+      mathNewRecordBadge.classList.toggle('hidden', !beatRecord);
+      mathPlayView.classList.add('hidden'); mathSummaryView.classList.remove('hidden');
+      mathStartBtn.textContent = 'Jugar de nuevo';
     }
-
     mathOptBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (!mathPlaying || mathLocked) return;
-        mathLocked = true;
+        mathLocked = true; mathAttempts += 1;
         const chosen = Number(btn.getAttribute('data-val'));
         const elapsed = Math.max(1, Math.round(performance.now() - mathRoundStart));
         if (chosen === mathAnswer) {
-          mathScore += 1;
-          mathScoreValue.textContent = String(mathScore);
-          playTone(true);
-          mathFeedback.textContent = '¡Correcto! (' + elapsed + ' ms)';
-          mathFeedback.className = 'feedback text-emerald';
-          if (mathFastestMs === null || elapsed < mathFastestMs) {
-            mathFastestMs = elapsed;
-            try { localStorage.setItem(MATH_FAST_KEY, String(mathFastestMs)); } catch (e) {}
-            mathFastestValue.textContent = mathFastestMs + ' ms';
+          mathScore += 1; mathTimes.push(elapsed); mathScoreValue.textContent = String(mathScore); playTone(true);
+          mathFeedback.textContent = '¡Correcto! (' + elapsed + ' ms)'; mathFeedback.className = 'feedback text-emerald';
+          if (mathRecords.bestActionMs === null || elapsed < mathRecords.bestActionMs) {
+            mathRecords.bestActionMs = elapsed; saveMathRecords(); renderMathRecordsHeader();
           }
         } else {
-          playTone(false);
-          mathFeedback.textContent = 'Era ' + mathAnswer;
-          mathFeedback.className = 'feedback text-rose';
+          playTone(false); mathFeedback.textContent = 'Era ' + mathAnswer; mathFeedback.className = 'feedback text-rose';
         }
         mathNextTimeout = setTimeout(() => {
           if (!mathPlaying) return;
-          mathFeedback.textContent = '';
-          mathFeedback.className = 'feedback';
-          nextMathRound();
+          mathFeedback.textContent = ''; mathFeedback.className = 'feedback'; nextMathRound();
         }, 320);
       });
     });
-
+    mathPresetBtns.forEach((b) => b.addEventListener('click', () => setMathDuration(b.getAttribute('data-math-time'))));
+    mathCustomTimeInput.addEventListener('change', () => setMathDuration(mathCustomTimeInput.value));
     mathStartBtn.addEventListener('click', startMathGame);
+    mathExitBtn.addEventListener('click', stopMathToIdle);
+    mathResetRecordsBtn.addEventListener('click', () => {
+      mathRecords = { bestScore: 0, bestActionMs: null, bestAvgMs: null };
+      try { localStorage.removeItem(MATH_STORAGE_KEY); } catch (e) {}
+      renderMathRecordsHeader(); mathSumBestScore.textContent = '0'; mathNewRecordBadge.classList.add('hidden');
+    });
+
+    // PARES
+    const PAIRS_STORAGE_KEY = 'pairs_records_v1';
+    const PAIR_SYMBOLS = ['🍎', '🌻', '🐶', '⭐', '🎵', '🚗'];
+    let pairsSelectedDuration = 60, pairsTimeLeft = 60, pairsPlaying = false;
+    let pairsScore = 0, pairsCards = [], pairsFlipped = [], pairsMatchedCount = 0;
+    let pairsLocked = false, pairsTimes = [], pairsLastMatchStart = 0;
+    let pairsInterval = null, pairsFlipTimeout = null;
+    let pairsRecords = { bestScore: 0, bestPairMs: null, bestAvgMs: null };
+
+    const pairsExitBtn = document.getElementById('pairsExitBtn');
+    const pairsSubtitle = document.getElementById('pairsSubtitle');
+    const pairsSetupPanel = document.getElementById('pairsSetupPanel');
+    const pairsCustomTimeInput = document.getElementById('pairsCustomTimeInput');
+    const pairsPresetBtns = document.querySelectorAll('.pairs-preset-btn');
+    const pairsScoreValue = document.getElementById('pairsScoreValue');
+    const pairsTimerValue = document.getElementById('pairsTimerValue');
+    const pairsFastestValue = document.getElementById('pairsFastestValue');
+    const pairsBestScoreValue = document.getElementById('pairsBestScoreValue');
+    const pairsStatusText = document.getElementById('pairsStatusText');
+    const pairsSummaryView = document.getElementById('pairsSummaryView');
+    const pairsSumScore = document.getElementById('pairsSumScore');
+    const pairsSumBest = document.getElementById('pairsSumBest');
+    const pairsSumFastest = document.getElementById('pairsSumFastest');
+    const pairsSumAvg = document.getElementById('pairsSumAvg');
+    const pairsNewRecordBadge = document.getElementById('pairsNewRecordBadge');
+    const pairsGrid = document.getElementById('pairsGrid');
+    const pairsStartBtn = document.getElementById('pairsStartBtn');
+    const pairsFooter = document.getElementById('pairsFooter');
+    const pairsResetRecordsBtn = document.getElementById('pairsResetRecordsBtn');
+
+    function loadPairsRecords() {
+      try {
+        const raw = localStorage.getItem(PAIRS_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          pairsRecords = {
+            bestScore: typeof p.bestScore === 'number' ? p.bestScore : 0,
+            bestPairMs: typeof p.bestPairMs === 'number' ? p.bestPairMs : null,
+            bestAvgMs: typeof p.bestAvgMs === 'number' ? p.bestAvgMs : null
+          };
+        }
+      } catch (e) {}
+      renderPairsRecordsHeader();
+    }
+    function savePairsRecords() { try { localStorage.setItem(PAIRS_STORAGE_KEY, JSON.stringify(pairsRecords)); } catch (e) {} }
+    function renderPairsRecordsHeader() {
+      pairsFastestValue.textContent = pairsRecords.bestPairMs !== null ? pairsRecords.bestPairMs + ' ms' : '—';
+      pairsBestScoreValue.textContent = pairsRecords.bestScore > 0 ? String(pairsRecords.bestScore) : '—';
+    }
+    function setPairsDuration(seconds) {
+      const clamped = Math.max(10, Math.min(300, Math.round(Number(seconds) || 60)));
+      pairsSelectedDuration = clamped; pairsCustomTimeInput.value = String(clamped);
+      if (!pairsPlaying) { pairsTimeLeft = clamped; pairsTimerValue.textContent = pairsTimeLeft + 's'; }
+      pairsPresetBtns.forEach((b) => b.classList.toggle('active-sky', Number(b.getAttribute('data-pairs-time')) === clamped));
+    }
+    function clearPairsTimers() {
+      if (pairsInterval) { clearInterval(pairsInterval); pairsInterval = null; }
+      if (pairsFlipTimeout) { clearTimeout(pairsFlipTimeout); pairsFlipTimeout = null; }
+    }
+    function dealPairsBoard(enabled) {
+      const deck = [...PAIR_SYMBOLS, ...PAIR_SYMBOLS].sort(() => Math.random() - 0.5);
+      pairsCards = deck.map((sym, idx) => ({ id: idx, symbol: sym, matched: false, flipped: false }));
+      pairsFlipped = []; pairsMatchedCount = 0; pairsLocked = false;
+      renderPairsGrid(enabled); pairsLastMatchStart = performance.now();
+    }
+    function renderPairsGrid(enabled) {
+      pairsGrid.innerHTML = '';
+      pairsCards.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.disabled = !enabled || card.matched;
+        btn.setAttribute('aria-label', 'Carta ' + (idx + 1));
+        if (card.matched) { btn.textContent = card.symbol; btn.className = 'pair-card matched'; }
+        else if (card.flipped) { btn.textContent = card.symbol; btn.className = 'pair-card flipped pop-in'; }
+        else { btn.textContent = '?'; btn.className = 'pair-card back'; }
+        btn.addEventListener('click', () => handlePairsClick(idx));
+        pairsGrid.appendChild(btn);
+      });
+    }
+    function handlePairsClick(idx) {
+      if (!pairsPlaying || pairsLocked) return;
+      const card = pairsCards[idx];
+      if (!card || card.flipped || card.matched) return;
+      card.flipped = true; pairsFlipped.push(idx); playFreq(440, 0.08, 'sine'); renderPairsGrid(true);
+      if (pairsFlipped.length === 2) {
+        pairsLocked = true;
+        const [i1, i2] = pairsFlipped; const c1 = pairsCards[i1], c2 = pairsCards[i2];
+        if (c1.symbol === c2.symbol) {
+          c1.matched = true; c2.matched = true; pairsScore += 1; pairsMatchedCount += 1;
+          pairsScoreValue.textContent = String(pairsScore);
+          const elapsed = Math.max(1, Math.round(performance.now() - pairsLastMatchStart));
+          pairsTimes.push(elapsed); pairsLastMatchStart = performance.now();
+          if (pairsRecords.bestPairMs === null || elapsed < pairsRecords.bestPairMs) {
+            pairsRecords.bestPairMs = elapsed; savePairsRecords(); renderPairsRecordsHeader();
+          }
+          playTone(true); pairsFlipped = []; pairsLocked = false; renderPairsGrid(true);
+          if (pairsMatchedCount === PAIR_SYMBOLS.length) {
+            pairsStatusText.textContent = '¡Tablero completo! Preparando uno nuevo...';
+            pairsFlipTimeout = setTimeout(() => {
+              if (!pairsPlaying) return;
+              pairsStatusText.textContent = 'Encuentra las 6 parejas iguales.'; dealPairsBoard(true);
+            }, 650);
+          } else {
+            pairsStatusText.textContent = '¡Par encontrado! (' + elapsed + ' ms)';
+          }
+        } else {
+          playTone(false); pairsStatusText.textContent = 'No coinciden, sigue intentando.';
+          pairsFlipTimeout = setTimeout(() => {
+            if (!pairsPlaying) return;
+            c1.flipped = false; c2.flipped = false; pairsFlipped = []; pairsLocked = false; renderPairsGrid(true);
+          }, 700);
+        }
+      }
+    }
+    function stopPairsToIdle() {
+      clearPairsTimers(); pairsPlaying = false; pairsExitBtn.classList.add('hidden');
+      pairsSubtitle.classList.remove('hidden'); pairsSetupPanel.classList.remove('hidden'); pairsFooter.classList.remove('hidden');
+      pairsTimerValue.textContent = pairsSelectedDuration + 's';
+      pairsStatusText.textContent = 'Da vuelta dos cartas para encontrar las 6 parejas iguales.';
+      dealPairsBoard(false); exitFocusMode();
+    }
+    function startPairsGame() {
+      clearPairsTimers(); setPairsDuration(pairsCustomTimeInput.value); enterFocusMode();
+      pairsPlaying = true; pairsScore = 0; pairsTimes = []; pairsTimeLeft = pairsSelectedDuration;
+      pairsScoreValue.textContent = '0'; pairsTimerValue.textContent = pairsTimeLeft + 's';
+      pairsStatusText.textContent = 'Encuentra las 6 parejas iguales.';
+      pairsSetupPanel.classList.add('hidden'); pairsSummaryView.classList.add('hidden');
+      pairsSubtitle.classList.add('hidden'); pairsExitBtn.classList.remove('hidden'); pairsFooter.classList.add('hidden');
+      dealPairsBoard(true);
+      pairsInterval = setInterval(() => {
+        pairsTimeLeft -= 1; pairsTimerValue.textContent = Math.max(0, pairsTimeLeft) + 's';
+        if (pairsTimeLeft <= 0) endPairsGame();
+      }, 1000);
+    }
+    function endPairsGame() {
+      clearPairsTimers(); pairsPlaying = false; pairsLocked = true;
+      pairsExitBtn.classList.add('hidden'); pairsSubtitle.classList.remove('hidden');
+      pairsSetupPanel.classList.remove('hidden'); pairsFooter.classList.remove('hidden');
+      renderPairsGrid(false); exitFocusMode();
+      const fastestMs = pairsTimes.length > 0 ? Math.min(...pairsTimes) : null;
+      const avgMs = pairsTimes.length > 0 ? Math.round(pairsTimes.reduce((a, b) => a + b, 0) / pairsTimes.length) : null;
+      let beatRecord = false;
+      if (pairsScore > pairsRecords.bestScore) { pairsRecords.bestScore = pairsScore; beatRecord = true; }
+      if (fastestMs !== null && (pairsRecords.bestPairMs === null || fastestMs < pairsRecords.bestPairMs)) { pairsRecords.bestPairMs = fastestMs; beatRecord = true; }
+      if (avgMs !== null && (pairsRecords.bestAvgMs === null || avgMs < pairsRecords.bestAvgMs)) { pairsRecords.bestAvgMs = avgMs; beatRecord = true; }
+      if (beatRecord) { savePairsRecords(); renderPairsRecordsHeader(); }
+      pairsSumScore.textContent = String(pairsScore); pairsSumBest.textContent = String(pairsRecords.bestScore);
+      pairsSumFastest.textContent = fastestMs !== null ? fastestMs + ' ms' : '—';
+      pairsSumAvg.textContent = avgMs !== null ? avgMs + ' ms' : '—';
+      pairsNewRecordBadge.classList.toggle('hidden', !beatRecord);
+      pairsSummaryView.classList.remove('hidden');
+      pairsStatusText.textContent = 'Partida finalizada. Puedes ajustar el tiempo o volver a jugar.';
+      pairsStartBtn.textContent = 'Jugar de nuevo';
+    }
+    pairsPresetBtns.forEach((b) => b.addEventListener('click', () => setPairsDuration(b.getAttribute('data-pairs-time'))));
+    pairsCustomTimeInput.addEventListener('change', () => setPairsDuration(pairsCustomTimeInput.value));
+    pairsStartBtn.addEventListener('click', startPairsGame);
+    pairsExitBtn.addEventListener('click', stopPairsToIdle);
+    pairsResetRecordsBtn.addEventListener('click', () => {
+      pairsRecords = { bestScore: 0, bestPairMs: null, bestAvgMs: null };
+      try { localStorage.removeItem(PAIRS_STORAGE_KEY); } catch (e) {}
+      renderPairsRecordsHeader(); pairsSumBest.textContent = '0'; pairsNewRecordBadge.classList.add('hidden');
+    });
 
     window.addEventListener('load', () => {
-      loadRecords();
-      setLevel('easy');
-      setDuration(30);
-      buildMemoryGrid();
-      loadMemBest();
-      loadMathRecords();
+      loadRecords(); setLevel('easy'); setDuration(30);
+      buildMemoryGrid(); loadMemRecords(); setMemDuration(60);
+      loadMathRecords(); setMathDuration(30);
+      loadPairsRecords(); setPairsDuration(60); dealPairsBoard(false);
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
